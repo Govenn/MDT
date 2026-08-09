@@ -1,7 +1,7 @@
 -- POLICE MDT  |  server.lua (FIXED & CLEANED)
 -- FRAMEWORK AUTO-DETECTION
-local Framework     = nil
-local FrameworkName = nil
+Framework     = nil
+FrameworkName = nil
 
 CreateThread(function()
     for attempt = 1, 10 do

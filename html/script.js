@@ -818,6 +818,7 @@ function searchCitizens() {
 }
 
 function closeCitizenProfile() {
+    document.getElementById('citizenProfileWrap').style.display = 'none';
     document.getElementById('citizenProfile').style.display = 'none';
     // Reset all expand buttons
     document.querySelectorAll('.cp-expand-btn').forEach(b => { b.classList.remove('active'); b.textContent = '+'; });
@@ -859,7 +860,9 @@ function expandCitizenProfile(idx, btn) {
     });
 
     // Show panel
+    document.getElementById('citizenProfileWrap').style.display = 'grid';
     document.getElementById('citizenProfile').style.display = 'block';
+    if (typeof window.psLoadCitizenNotes === 'function') window.psLoadCitizenNotes(citizen.id);
 
     // Fetch full profile from server
     nuiFetch('getCitizenProfile', { id: citizen.id, name: citizen.name }).then(res => {
@@ -1175,10 +1178,11 @@ document.querySelectorAll('.nav-item').forEach(item => {
         if (page === 'reports')   searchReports();
         if (page === 'warrants')  searchWarrants();
         if (page === 'bolos')     searchBOLOs();
-        if (page === 'evidence')  searchEvidence();
+        if (page === 'evidence')  { /* registry loaded by pscripts.js */ }
         if (page === 'surveillance') searchSurveillance();
         if (page === 'dispatch')  refreshDispatch();
         if (page === 'bodycam')   loadBodycams();
+        if (page === 'officers')  { /* legacy roster page */ }
     });
 });
 

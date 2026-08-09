@@ -1,68 +1,69 @@
 ----------------------------------------------------
--- POLICE MDT  |  config.lua
+-- POLICE MDT  |  config.lua  (Pscripts-style)
+-- ESX-first configuration
 ----------------------------------------------------
 
 Config = {}
 
 ----------------------------------------------------
--- DEPARTMENT BRANDING
--- These values are injected into the NUI on open.
--- Change them here — no HTML edits needed.
+-- FRAMEWORK (ESX recommended)
 ----------------------------------------------------
+Config.Framework = 'esx'  -- 'auto', 'esx', 'qbcore'
 
+Config.ESX = {
+    -- ESX Legacy uses `users` + `identifier`
+    usersTable       = 'users',
+    ownedVehiclesTable = 'owned_vehicles',
+    -- Column mapping if your ESX differs
+    identifierColumn = 'identifier',
+    firstnameColumn  = 'firstname',
+    lastnameColumn   = 'lastname',
+    dobColumn        = 'dateofbirth',
+    jobColumn        = 'job',
+    jobGradeColumn   = 'job_grade',
+}
+
+----------------------------------------------------
+-- DEPARTMENT BRANDING
+----------------------------------------------------
 Config.Department = {
-    nameLine1 = 'LOS SANTOS',           -- Top line in the header
-    nameLine2 = 'POLICE DEPARTMENT',    -- Second line in the header
-    motto     = 'TO PROTECT AND TO SERVE',
-    -- Logo: relative path inside html/assets/ OR a full https:// URL.
-    -- Leave empty string '' to show the default shield SVG fallback.
+    nameLine1 = 'Los Santos',
+    nameLine2 = 'Police Department',
+    motto     = 'To Protect and To Serve',
     logoUrl   = 'assets/badge.png',
-    -- Dispatch channel name shown on the dashboard
     dispatchChannel = 'LSPD Dispatch',
 }
 
 ----------------------------------------------------
 -- JOB ACCESS
--- Players must hold one of these jobs to open the MDT.
--- Add multiple jobs if detectives, sheriff, etc. also
--- need access.  Job names are case-sensitive and must
--- match exactly what your framework stores.
 ----------------------------------------------------
+Config.AllowedJobs = { 'police', 'sheriff', 'detective' }
 
-Config.AllowedJobs = {
-    'police',
-    'sheriff',
-    'detective',
+-- Minimum grade for management sections (Garage buy, Permissions edit, etc.)
+Config.ManagementMinGrade = 3
+
+----------------------------------------------------
+-- KEYBIND / ITEM
+----------------------------------------------------
+Config.OpenKey     = 'F9'
+Config.OpenCommand = 'mdt'
+Config.MDTItem     = 'scs_police_mdt'
+
+----------------------------------------------------
+-- UI
+----------------------------------------------------
+Config.UI = {
+    defaultScale = 140,
+    accentColor  = '#3b82f6',  -- Pscripts blue
+    theme        = 'pscripts',
 }
 
 ----------------------------------------------------
--- FRAMEWORK
--- 'auto'    — detect ESX / QBCore / Qbox automatically (recommended)
--- 'esx'     — force ESX
--- 'qbcore'  — force QBCore / Qbox
+-- TABLET PROP
 ----------------------------------------------------
-
-Config.Framework = 'auto'
-
-----------------------------------------------------
--- KEYBIND
--- Default key to open/close the MDT.
--- Uses FiveM's RegisterKeyMapping — players can
--- rebind this in their GTA V key settings.
-----------------------------------------------------
-
-Config.OpenKey     = 'F9'          -- Default keybind
-Config.OpenCommand = 'mdt'         -- Also registered as a chat command
-Config.MDTItem     = 'scs_police_mdt'  -- ox_inventory item name to open the MDT
-
-----------------------------------------------------
--- TABLET PROP & ANIMATION
-----------------------------------------------------
-
 Config.Prop = {
     model     = 'prop_cs_tablet',
-    boneIndex = 28422,             -- Left hand bone
-    -- Attachment offsets (x, y, z, rx, ry, rz)
+    boneIndex = 28422,
     offset    = { -0.05, 0.0, 0.0, 0.0, -90.0, 0.0 },
 }
 
@@ -71,96 +72,170 @@ Config.Animation = {
     clip = 'idle_a',
 }
 
-----------------------------------------------------
--- DASHBOARD LIVE DATA
--- Intervals (ms) at which the server refreshes
--- the counts sent back to the MDT dashboard.
-----------------------------------------------------
-
-Config.RefreshInterval = 30000     -- 30 seconds
+Config.RefreshInterval = 30000
 
 ----------------------------------------------------
--- MUGSHOT SYSTEM
+-- JAIL / FINES (Judgments)
+-- Requires esx_billing or custom — events below
 ----------------------------------------------------
+Config.Jail = {
+    enabled = true,
+    event   = 'esx-qalle-jail:jailPlayer',  -- change to your jail script
+    -- Alternative: 'police:server:JailPlayer'
+}
 
--- Discord webhook that receives mugshot screenshots (same format as PortraitWebhook).
-Config.MugshotWebhook = 'https://discord.com/api/webhooks/...'
-
--- Radius in GTA units to search for nearby players when taking a mugshot.
-Config.MugshotRange = 10.0
-
--- Milliseconds the subject holds their pose before the screenshot fires.
-Config.MugshotPoseDelay = 400
-
--- World position of the "Take Mugshot" ox_target zone (e.g. your booking desk).
--- Replace with your actual coordinates.
-Config.MugshotZoneCoords = vec3(0,0,0)
-
--- Radius of the ox_target sphere at that position.
-Config.MugshotZoneRadius = 1.5
-
--- Discord webhook for officer portrait screenshots (the "Update Portrait" button in the MDT).
-Config.PortraitWebhook = 'https://discord.com/api/webhooks/...'
-
--- Discord webhook that receives a log entry every time an evidence locker is saved
--- (locker number, officer, perpetrator, date/time, and the items currently in the locker).
-Config.EvidenceWebhook = 'https://discord.com/api/webhooks/...'
-
-----------------------------------------------------
--- SURVEILLANCE / CCTV CAMERAS
-----------------------------------------------------
-
-Config.CCTV = {
-    -- ox_inventory item name that triggers camera placement when used.
-    -- Add this item to your ox_inventory/data/items.lua, e.g.:
-    --   ['cctvcamera'] = {
-    --       label = 'CCTV Camera',
-    --       weight = 1500,
-    --       stack = false,
-    --       close = true,
-    --       client = { event = 'scs_mdt:client:useCCTVCamera' }
-    --   }
-    item = 'cctvcamera',
-
-    -- Prop used for both the placement ghost and the placed camera.
-    prop = 'prop_cctv_cam_01a',
-
-    -- Maximum distance (GTA units) the player can place a camera from themselves.
-    placeDistance = 15.0,
-
-    -- Field of view used while viewing a live feed from a placed camera.
-    viewFov = 40.0,
-
-    -- Degrees rotated per scroll-wheel tick while aiming the ghost prop.
-    rotateStep = 5.0,
-
-    -- The prop_cctv_cam_01a mesh's lens faces the opposite way from the heading you
-    -- set on it, so the live feed otherwise looks exactly backwards from the ghost
-    -- preview. This rotates the VIEW cam only (not the placed prop itself) to correct
-    -- for that. If your camera still looks backwards, try 0; if it looks 90° off, try
-    -- 90 or -90.
-    viewHeadingOffset = 180.0,
-
-    -- Live feed pan/tilt limits while viewing a camera (WASD / Arrow keys).
-    panRange  = 60.0,  -- degrees left/right from the camera's mounted heading (150° total swing)
-    tiltRange = 35.0,  -- degrees up/down from level
-    panSpeed  = 0.6,   -- degrees per tick at full input
-    tiltSpeed = 0.6,
+Config.Fines = {
+    enabled = true,
+    event   = 'esx_billing:sendBill',       -- or your billing export
+    society = 'society_police',
 }
 
 ----------------------------------------------------
--- BODYCAM
+-- POLICE GARAGE (in-world + MDT management)
 ----------------------------------------------------
+Config.Garage = {
+    enabled = true,
+    -- In-world garage zones (ox_lib zones / markers)
+    locations = {
+        {
+            label = 'Mission Row Garage',
+            coords = vec3(454.6, -1017.4, 28.4),
+            radius = 3.0,
+            job = 'police',
+            minGrade = 0,
+            spawn = vec4(438.4, -1018.3, 28.7, 90.0),
+        },
+    },
+    -- Vehicles officers can take out (also seeded to mdt_garage_fleet on first start)
+    defaultFleet = {
+        { model = 'police3', label = 'Gauntlet Interceptor', plate = 'EL123PXR', minGrade = 0 },
+        { model = 'police',  label = 'Cruiser',              plate = 'LSPD002', minGrade = 0 },
+        { model = 'police2', label = 'Buffalo',              plate = 'LSPD003', minGrade = 2 },
+    },
+    buyVehicleAccount = 'bank',  -- ESX account for purchasing fleet vehicles
+}
+
+----------------------------------------------------
+-- CHARGES (seeded to DB; editable in MDT Charges page)
+----------------------------------------------------
+Config.ChargeCategories = {
+    { name = 'Robberies' },
+    { name = 'Traffic' },
+    { name = 'Violent Crimes' },
+    { name = 'Drug Offenses' },
+}
+
+Config.Charges = {
+    { category = 'Robberies', title = 'Fleeca Robbery', classification = 'Misdemeanor', fineMin = 100, fineMax = 10000, sentenceMin = 10, sentenceMax = 50 },
+    { category = 'Robberies', title = 'Bank Robbery', classification = 'Felony', fineMin = 5000, fineMax = 50000, sentenceMin = 30, sentenceMax = 120 },
+    { category = 'Traffic', title = 'Speeding', classification = 'Infraction', fineMin = 100, fineMax = 500, sentenceMin = 0, sentenceMax = 0 },
+    { category = 'Traffic', title = 'Reckless Driving', classification = 'Misdemeanor', fineMin = 500, fineMax = 2000, sentenceMin = 0, sentenceMax = 10 },
+    { category = 'Violent Crimes', title = 'Assault', classification = 'Misdemeanor', fineMin = 500, fineMax = 5000, sentenceMin = 5, sentenceMax = 30 },
+    { category = 'Drug Offenses', title = 'Possession of Marijuana', classification = 'Misdemeanor', fineMin = 200, fineMax = 2000, sentenceMin = 0, sentenceMax = 15 },
+}
+
+----------------------------------------------------
+-- PERMISSION NODES (rank editor in MDT)
+----------------------------------------------------
+Config.PermissionNodes = {
+    { key = 'dashboard', label = 'Dashboard', children = {
+        { key = 'dashboard.view', label = 'View Dashboard' },
+        { key = 'dashboard.chat', label = 'Officer Chat' },
+        { key = 'dashboard.bulletin', label = 'Bulletin Board' },
+        { key = 'dashboard.search', label = 'Quick Search' },
+    }},
+    { key = 'dispatch', label = 'Dispatch', children = {
+        { key = 'dispatch.view', label = 'View Dispatch' },
+        { key = 'dispatch.assign', label = 'Assign Calls' },
+        { key = 'dispatch.clear', label = 'Clear Calls' },
+    }},
+    { key = 'bolo', label = 'BOLOs', children = {
+        { key = 'bolo.view', label = 'View BOLOs' },
+        { key = 'bolo.create', label = 'Create BOLO' },
+        { key = 'bolo.edit', label = 'Edit BOLO' },
+        { key = 'bolo.resolve', label = 'Resolve BOLO' },
+    }},
+    { key = 'citizens', label = 'Citizens', children = {
+        { key = 'citizens.view', label = 'View Citizens' },
+        { key = 'citizens.notes', label = 'Manage Notes' },
+    }},
+    { key = 'reports', label = 'Reports', children = {
+        { key = 'reports.view', label = 'View Reports' },
+        { key = 'reports.create', label = 'Create Reports' },
+        { key = 'reports.edit', label = 'Edit Reports' },
+    }},
+    { key = 'incidents', label = 'Incidents', children = {
+        { key = 'incidents.view', label = 'View Incidents' },
+        { key = 'incidents.create', label = 'Create Incidents' },
+        { key = 'incidents.close', label = 'Close Incidents' },
+    }},
+    { key = 'charges', label = 'Charges', children = {
+        { key = 'charges.view', label = 'View Charges DB' },
+        { key = 'charges.edit', label = 'Edit Charges' },
+    }},
+    { key = 'judgments', label = 'Judgments', children = {
+        { key = 'judgments.issue', label = 'Issue Judgments' },
+    }},
+    { key = 'management', label = 'Management', children = {
+        { key = 'employees.manage', label = 'Manage Employees' },
+        { key = 'garage.manage', label = 'Manage Garage' },
+        { key = 'permissions.edit', label = 'Edit Permissions' },
+        { key = 'logs.view', label = 'View Logs' },
+    }},
+}
+
+-- Default permissions per grade (police job) — synced to DB on resource start
+Config.DefaultGradePermissions = {
+    [0] = { 'dashboard.view', 'dispatch.view', 'bolo.view', 'citizens.view', 'reports.view', 'incidents.view', 'charges.view' },
+    [1] = { 'bolo.create', 'reports.create', 'incidents.create', 'judgments.issue', 'dashboard.chat' },
+    [2] = { 'bolo.edit', 'reports.edit', 'incidents.close', 'citizens.notes', 'dispatch.assign' },
+    [3] = { 'employees.manage', 'garage.manage', 'permissions.edit', 'logs.view', 'dashboard.bulletin' },
+    [4] = { 'permissions.edit', 'garage.manage', 'charges.edit' },
+}
+
+----------------------------------------------------
+-- REPORT TYPES
+----------------------------------------------------
+Config.ReportTypes = {
+    'Incident Report', 'Arrest Report', 'Traffic Stop', 'Use of Force',
+    'Search Warrant Execution', 'Other',
+}
+
+----------------------------------------------------
+-- INCIDENT TAGS (suggestions)
+----------------------------------------------------
+Config.IncidentTagSuggestions = {
+    'TRAFFIC', 'COLLISION', 'EMERGENCY', 'DANGEROUS', 'ARMED', 'IMPORTANT',
+}
+
+----------------------------------------------------
+-- WEBHOOKS (optional)
+----------------------------------------------------
+Config.MugshotWebhook   = ''
+Config.PortraitWebhook  = ''
+Config.EvidenceWebhook  = ''
+
+Config.MugshotRange     = 10.0
+Config.MugshotPoseDelay = 400
+Config.MugshotZoneCoords = vec3(0, 0, 0)
+Config.MugshotZoneRadius = 1.5
+
+----------------------------------------------------
+-- CCTV / BODYCAM (unchanged)
+----------------------------------------------------
+Config.CCTV = {
+    item = 'cctvcamera',
+    prop = 'prop_cctv_cam_01a',
+    placeDistance = 15.0,
+    viewFov = 40.0,
+    rotateStep = 5.0,
+    viewHeadingOffset = 180.0,
+    panRange = 60.0,
+    tiltRange = 35.0,
+    panSpeed = 0.6,
+    tiltSpeed = 0.6,
+}
 
 Config.Bodycam = {
-    -- ox_inventory item name that activates the bodycam when used.
-    -- Add to your ox_inventory/data/items.lua:
-    --   ['bodycam'] = {
-    --       label = 'Body Camera',
-    --       weight = 300,
-    --       stack = false,
-    --       close = true,
-    --       client = { event = 'scs_mdt:client:useBodycam' }
-    --   }
     item = 'bodycam',
 }

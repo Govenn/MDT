@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pscripts.css">
 </head>
 <body>
 
@@ -86,10 +87,18 @@
                 </div>
 
                 <nav class="sidebar-nav">
-                    <div class="nav-section-label">Overview</div>
+                    <div class="nav-section-label">Main</div>
                     <div class="nav-item active" data-page="dashboard">
                         <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
                         Dashboard
+                    </div>
+                    <div class="nav-item" data-page="dispatch">
+                        <svg viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>
+                        Dispatch
+                    </div>
+                    <div class="nav-item" data-page="bolos">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+                        BOLOs
                     </div>
 
                     <div class="nav-section-label">Records</div>
@@ -98,45 +107,75 @@
                         Citizens
                     </div>
                     <div class="nav-item" data-page="vehicles">
-                        <svg viewBox="0 0 24 24"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99z"/></svg>
                         Vehicles
                     </div>
-                    <div class="nav-item" data-page="reports">
-                        <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
-                        Reports
+                    <div class="nav-item" data-page="properties">
+                        <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                        Properties
                     </div>
-                    <div class="nav-item" data-page="warrants">
-                        <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
-                        Warrants
-                    </div>
-                    <div class="nav-item" data-page="bolos">
-                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
-                        BOLOs
+                    <div class="nav-item" data-page="weapons">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
+                        Weapons
                     </div>
                     <div class="nav-item" data-page="evidence">
-                        <svg viewBox="0 0 24 24"><path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z"/></svg>
-                        Evidence
+                        <svg viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg>
+                        Evidences
                     </div>
 
-                    <div class="nav-section-label">Operations</div>
-                    <div class="nav-item" data-page="surveillance">
-                        <svg viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4zM12 7c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2z"/></svg>
-                        Surveillance
+                    <div class="nav-section-label">Cases</div>
+                    <div class="nav-item" data-page="incidents">
+                        <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+                        Incidents
+                    </div>
+                    <div class="nav-item" data-page="warrants">
+                        <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+                        Warrants
+                    </div>
+                    <div class="nav-item" data-page="charges">
+                        <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6z"/></svg>
+                        Charges
+                    </div>
+                    <div class="nav-item" data-page="reports">
+                        <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6z"/></svg>
+                        Reports
+                    </div>
+
+                    <div class="nav-section-label">Misc</div>
+                    <div class="nav-item" data-page="judgments">
+                        <svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
+                        Judgments
                     </div>
                     <div class="nav-item" data-page="bodycam">
-                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>
                         Bodycam
                     </div>
-                    <div class="nav-item" data-page="dispatch">
-                        <svg viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>
-                        Dispatch
-                    </div>
-                    <div class="nav-item" data-page="officers">
-                        <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
-                        Officers
-                    </div>
 
-                    <div class="nav-section-label">System</div>
+                    <div class="nav-section-label">Management</div>
+                    <div class="nav-item" data-page="applications">
+                        <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6z"/></svg>
+                        Applications
+                    </div>
+                    <div class="nav-item" data-page="employees">
+                        <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                        Employees
+                    </div>
+                    <div class="nav-item" data-page="garage">
+                        <svg viewBox="0 0 24 24"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99z"/></svg>
+                        Garage
+                    </div>
+                    <div class="nav-item" data-page="permissions">
+                        <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+                        Permissions
+                    </div>
+                    <div class="nav-item" data-page="logs">
+                        <svg viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg>
+                        Logs
+                    </div>
+                    <div class="nav-item" data-page="surveillance">
+                        <svg viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>
+                        Surveillance
+                    </div>
                     <div class="nav-item" data-page="settings">
                         <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L3.16 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
                         Settings
@@ -163,116 +202,41 @@
             <div id="content">
                 <!-- DASHBOARD -->
                 <div id="page-dashboard" class="page active">
-                    <div class="page-header">
-                        <h1>Dashboard</h1>
-                        <p>Overview and department status</p>
+                    <div class="dash-header-row">
+                        <div class="page-header" style="margin-bottom:0;">
+                            <h1>Dashboard</h1>
+                            <p>Overview of all activities</p>
+                        </div>
+                        <button class="btn-primary" id="createBulletinBtn">+ Create Bulletin</button>
                     </div>
-                    <div class="stat-grid">
-                        <div class="stat-card">
-                            <div class="stat-icon blue"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg></div>
-                            <div>
-                                <div class="stat-label">Active Warrants</div>
-                                <div class="stat-value" id="statActiveWarrants">—</div>
-                                <div class="stat-sub neutral">In database</div>
-                            </div>
-                        </div>
-                        <div class="stat-card">
-                            <div class="stat-icon purple"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg></div>
-                            <div>
-                                <div class="stat-label">Active BOLOs</div>
-                                <div class="stat-value" id="statActiveBOLOs">—</div>
-                                <div class="stat-sub neutral">In database</div>
-                            </div>
-                        </div>
-                        <div class="stat-card">
-                            <div class="stat-icon green"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></div>
-                            <div>
-                                <div class="stat-label">Units on Duty</div>
-                                <div class="stat-value" id="statUnitsOnDuty">—</div>
-                                <div class="stat-sub neutral">On duty now</div>
-                            </div>
-                        </div>
-                        <div class="stat-card">
-                            <div class="stat-icon orange"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg></div>
-                            <div>
-                                <div class="stat-label">Pending Reports</div>
-                                <div class="stat-value" id="statPendingReports">—</div>
-                                <div class="stat-sub warn">Requires approval</div>
-                            </div>
-                        </div>
+                    <div class="dash-search-wrap" style="margin-bottom:20px;">
+                        <input type="text" id="dashQuickSearch" class="search-input" placeholder="Quick search citizen, vehicle, warrant, BOLOs (confirm with enter)…">
+                        <div id="dashQuickResults" style="font-size:12px;color:var(--text-muted);"></div>
                     </div>
-
-                    <div class="lower-grid">
-                        <!-- RECENT ACTIVITY PANEL (Replaces Map) -->
-                        <div class="panel">
-                            <div class="panel-header">RECENT ACTIVITY</div>
-                            <div class="activity-list" id="recentActivityList" style="max-height: 260px; overflow-y: auto;">
-                                <div style="padding:18px; text-align:center; color:#6e6e6e; font-size:11px;">Loading activity…</div>
+                    <div class="dash-widgets">
+                        <div class="widget widget-chat">
+                            <div class="widget-header"><h3>Chat</h3><p>Talk with other active officers</p></div>
+                            <div class="widget-body chat-messages" id="widgetChatMessages"></div>
+                            <div class="chat-input-row">
+                                <input type="text" id="dashChatInput" placeholder="Type a message…">
+                                <button class="btn-primary" id="dashChatSend">➤</button>
                             </div>
                         </div>
-
-                        <!-- DISPATCH STATUS -->
-                        <div class="panel">
-                            <div class="panel-header">DISPATCH STATUS</div>
-                            <div class="dispatch-stats">
-                                <div class="dispatch-stat">
-                                    <div class="ds-label">Active Calls</div>
-                                    <div class="ds-value active-calls" id="statActiveCalls">—</div>
-                                </div>
-                                <div class="dispatch-stat">
-                                    <div class="ds-label">Unassigned</div>
-                                    <div class="ds-value unassigned" id="statUnassignedCalls">—</div>
-                                </div>
-                                <div class="dispatch-stat">
-                                    <div class="ds-label">Units On Duty</div>
-                                    <div class="ds-value yesterday" id="statUnitsOnDuty2">—</div>
-                                </div>
-                            </div>
-                            <div class="dispatch-channel">
-                                <div>
-                                    <div class="ch-label">Primary Channel</div>
-                                    <div class="ch-name" id="dispatchChannel">Loading…</div>
-                                </div>
-                                <div class="ch-online"><span class="status-dot"></span> ONLINE</div>
-                            </div>
-                            <div class="panel-header" style="border-top: 1px solid #1a2d45;">
-                                ON-DUTY OFFICERS
-                                <button class="panel-btn" onclick="document.querySelector('[data-page=\'officers\']').click()">VIEW ROSTER</button>
-                            </div>
-                            <div style="padding: 14px 18px; font-size: 11px; color: #6e6e6e;">
-                                Live count pulled from server. Click <span style="color:#3d3d3d; cursor:pointer;" onclick="document.querySelector('[data-page=\'officers\']').click()">VIEW ROSTER</span> for full list.
-                            </div>
+                        <div class="widget widget-incidents">
+                            <div class="widget-header"><h3>Recent Incidents</h3><p>View and manage recent incidents</p></div>
+                            <div class="widget-body" id="widgetIncidentsList"></div>
                         </div>
-                    </div>
-
-                    <!-- QUICK ACTIONS -->
-                    <div class="quick-actions-panel">
-                        <div class="panel-header">QUICK ACTIONS</div>
-                        <div class="quick-actions-grid">
-                            <button class="qa-btn qa-warrant" onclick="document.querySelector('[data-page=\'warrants\']').click(); openNewWarrant();">
-                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
-                                <span>New Warrant</span>
-                            </button>
-                            <button class="qa-btn qa-bolo" onclick="document.querySelector('[data-page=\'bolos\']').click(); openNewBOLO();">
-                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
-                                <span>New BOLO</span>
-                            </button>
-                            <button class="qa-btn qa-report" onclick="document.querySelector('[data-page=\'reports\']').click(); openNewReport();">
-                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
-                                <span>New Report</span>
-                            </button>
-                            <button class="qa-btn qa-citizen" onclick="document.querySelector('[data-page=\'citizens\']').click()">
-                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
-                                <span>Search Citizen</span>
-                            </button>
-                            <button class="qa-btn qa-vehicle" onclick="document.querySelector('[data-page=\'vehicles\']').click()">
-                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg>
-                                <span>Search Vehicle</span>
-                            </button>
-                            <button class="qa-btn qa-dispatch" onclick="document.querySelector('[data-page=\'dispatch\']').click()">
-                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>
-                                <span>View Dispatch</span>
-                            </button>
+                        <div class="widget widget-bolos">
+                            <div class="widget-header"><h3>Recent BOLOs</h3><p>View and manage recent BOLOs</p></div>
+                            <div class="widget-body" id="widgetBolosList"></div>
+                        </div>
+                        <div class="widget widget-units">
+                            <div class="widget-header"><h3>Active Units</h3><p>Officers currently on duty</p></div>
+                            <div class="widget-body" id="widgetUnitsTable"></div>
+                        </div>
+                        <div class="widget widget-bulletin">
+                            <div class="widget-header"><h3>Bullet-in Board</h3><p>Read recent bulletins</p></div>
+                            <div class="widget-body" id="widgetBulletinList"></div>
                         </div>
                     </div>
                 </div>
@@ -280,8 +244,8 @@
                 <!-- CITIZENS -->
                 <div id="page-citizens" class="page">
                     <div class="page-header">
-                        <h1>Citizens</h1>
-                        <p>Search and manage citizen records</p>
+                        <h1>Citizens Database</h1>
+                        <p>Database of every citizen in city</p>
                     </div>
                     <div class="search-row">
                         <div style="position: relative; flex: 1;">
@@ -295,8 +259,9 @@
                         <tbody id="citizenTbody"><tr><td colspan="5" style="color:#6e6e6e;text-align:center;padding:18px;">Enter a name or ID to search.</td></tr></tbody>
                     </table>
 
+                    <div id="citizenProfileWrap" class="profile-layout" style="display:none;">
                     <!-- CITIZEN PROFILE PANEL -->
-                    <div id="citizenProfile" class="citizen-profile" style="display:none;">
+                    <div id="citizenProfile" class="citizen-profile">
                         <div class="cp-header">
                             <div class="cp-title-row">
                                 <span class="cp-name" id="cpName">—</span>
@@ -350,6 +315,18 @@
                                 </div>
                             </div>
                         </div>
+                    </div>
+
+                    <div class="notes-panel" id="citizenNotesPanel">
+                        <div class="notes-panel-header">
+                            <div>
+                                <div style="font-weight:600;font-size:14px;">Notes</div>
+                                <div style="font-size:11px;color:var(--text-muted);">Overview of citizen notes</div>
+                            </div>
+                            <button class="btn-primary" id="createCitizenNoteBtn" style="padding:8px 12px;font-size:11px;">+ Create Note</button>
+                        </div>
+                        <div id="citizenNotesList" style="max-height:480px;overflow-y:auto;"></div>
+                    </div>
                     </div>
                 </div>
 
@@ -694,13 +671,22 @@
 
                 <!-- EVIDENCE -->
                 <div id="page-evidence" class="page">
-                    <div class="page-header">
-                        <h1>Evidence</h1>
-                        <p>Evidence locker and chain of custody</p>
+                    <div class="page-header-row">
+                        <div class="page-header" style="margin-bottom:0;">
+                            <h1>Evidences Database</h1>
+                            <p>Database of every registered evidence</p>
+                        </div>
+                        <button class="btn-primary" id="registerEvidenceBtn">+ Register Evidence</button>
                     </div>
+                    <div class="search-row" style="margin-top:16px;">
+                        <input type="text" id="evidenceRegistrySearch" class="search-input" placeholder="Search for evidences…">
+                        <button class="search-btn" id="evidenceRegistrySearchBtn">SEARCH</button>
+                        <button class="search-btn" style="background:var(--bg-elevated);" onclick="openNewEvidence()">Locker Records</button>
+                    </div>
+                    <div class="charges-grid" id="evidenceRegistryGrid" style="margin-top:16px;"></div>
                     
-                    <!-- Evidence List View -->
-                    <div id="evidenceListView">
+                    <!-- Evidence List View (locker) -->
+                    <div id="evidenceListView" class="mgmt-hidden">
                         <div class="search-row">
                             <input type="text" id="evidenceSearch" class="search-input" placeholder="Search by locker #, perpetrator, or officer…">
                             <button class="search-btn" onclick="searchEvidence()">SEARCH</button>
@@ -794,6 +780,181 @@
                     <div class="dispatch-cards" id="dispatchCards">
                         <div class="dispatch-empty">Loading…</div>
                     </div>
+                </div>
+
+                <!-- INCIDENTS -->
+                <div id="page-incidents" class="page">
+                    <div class="page-header-row">
+                        <div class="page-header" style="margin-bottom:0;">
+                            <h1>Incidents</h1>
+                            <p>Overview of created incidents</p>
+                        </div>
+                        <button class="btn-primary" id="createIncidentBtn">+ Create Incident</button>
+                    </div>
+                    <div class="search-row" style="margin-top:16px;">
+                        <input type="text" id="incidentSearch" class="search-input" placeholder="Search for incidents…">
+                        <button class="search-btn" id="incidentSearchBtn">SEARCH</button>
+                    </div>
+                    <div class="charges-grid" id="incidentsGrid" style="margin-top:16px;"></div>
+                </div>
+
+                <!-- CHARGES -->
+                <div id="page-charges" class="page">
+                    <div class="page-header-row">
+                        <div class="page-header" style="margin-bottom:0;">
+                            <h1>Charges Database</h1>
+                            <p>Database of all charges and penalties</p>
+                        </div>
+                    </div>
+                    <div class="search-row" style="margin-top:16px;">
+                        <input type="text" class="search-input" placeholder="Search for charges…" style="flex:1;">
+                        <select id="chargeCategoryFilter" class="search-input" style="max-width:200px;">
+                            <option value="">All Categories</option>
+                            <option value="Robberies">Robberies</option>
+                            <option value="Traffic">Traffic</option>
+                            <option value="Violent Crimes">Violent Crimes</option>
+                            <option value="Drug Offenses">Drug Offenses</option>
+                        </select>
+                    </div>
+                    <div class="charges-grid" id="chargesGrid" style="margin-top:16px;"></div>
+                </div>
+
+                <!-- JUDGMENTS -->
+                <div id="page-judgments" class="page">
+                    <div class="page-header">
+                        <h1>Judgments</h1>
+                        <p>Send citizens to prison</p>
+                    </div>
+                    <div class="judgment-layout">
+                        <div>
+                            <div class="j-card">
+                                <div class="j-card-header">
+                                    <span>Selected Citizens (<span id="judgmentCitizenCount">0</span>)</span>
+                                    <button class="btn-primary" id="addJudgmentCitizenBtn" style="padding:6px 12px;font-size:11px;">+ Add Citizen</button>
+                                </div>
+                                <div id="judgmentCitizensList"></div>
+                            </div>
+                            <div class="j-card">
+                                <div class="j-card-header">
+                                    <span>Selected Charges (<span id="judgmentChargeCount">0</span>)</span>
+                                    <button class="btn-primary" id="addJudgmentChargeBtn" style="padding:6px 12px;font-size:11px;">+ Add Charge</button>
+                                </div>
+                                <div id="judgmentChargesList"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="j-card">
+                                <div class="j-card-header">Judgment Summary</div>
+                                <div class="summary-row"><span>Total Fine</span><span class="val" id="judgmentTotalFine">$0</span></div>
+                                <div class="summary-row"><span>Total Sentence</span><span class="val" id="judgmentTotalSentence">0 months</span></div>
+                            </div>
+                            <div class="j-card">
+                                <div class="j-card-header">Judgment Note</div>
+                                <textarea id="judgmentNote" class="search-input" style="width:100%;min-height:120px;border:none;background:transparent;padding:16px;" placeholder="Add notes about this judgment…"></textarea>
+                            </div>
+                            <button class="btn-primary" id="issueJudgmentBtn" style="width:100%;justify-content:center;padding:14px;">⚖ Issue Judgment</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROPERTIES -->
+                <div id="page-properties" class="page">
+                    <div class="page-header">
+                        <h1>Properties Database</h1>
+                        <p>Registered properties in the city</p>
+                    </div>
+                    <div class="search-row">
+                        <input type="text" class="search-input" placeholder="Search properties by owner or address…">
+                        <button class="search-btn">SEARCH</button>
+                    </div>
+                    <div style="padding:40px;text-align:center;color:var(--text-muted);">Property records sync from your housing script — configure integration in config.lua.</div>
+                </div>
+
+                <!-- WEAPONS -->
+                <div id="page-weapons" class="page">
+                    <div class="page-header">
+                        <h1>Weapons Database</h1>
+                        <p>Registered weapons and serial numbers</p>
+                    </div>
+                    <div class="search-row">
+                        <input type="text" class="search-input" placeholder="Search by serial or owner…">
+                        <button class="search-btn">SEARCH</button>
+                    </div>
+                    <div style="padding:40px;text-align:center;color:var(--text-muted);">Weapon registry integrates with your inventory — extend server_extensions for full sync.</div>
+                </div>
+
+                <!-- APPLICATIONS -->
+                <div id="page-applications" class="page">
+                    <div class="page-header">
+                        <h1>Applications</h1>
+                        <p>Police department job applications</p>
+                    </div>
+                    <table class="mdt-table">
+                        <thead><tr><th>Applicant</th><th>Status</th><th>Reviewed By</th><th>Date</th></tr></thead>
+                        <tbody id="applicationsTbody"><tr><td colspan="4" style="text-align:center;padding:18px;color:var(--text-muted);">Loading…</td></tr></tbody>
+                    </table>
+                </div>
+
+                <!-- EMPLOYEES -->
+                <div id="page-employees" class="page">
+                    <div class="page-header-row">
+                        <div class="page-header" style="margin-bottom:0;">
+                            <h1>Employees</h1>
+                            <p>Overview of employees in the system</p>
+                        </div>
+                        <button class="btn-primary" onclick="loadEmployees && loadEmployees()">+ New Employee</button>
+                    </div>
+                    <div class="search-row" style="margin-top:16px;">
+                        <input type="text" id="employeeSearch" class="search-input" placeholder="Search for employees…">
+                        <button class="search-btn" id="employeeSearchBtn">SEARCH</button>
+                    </div>
+                    <table class="mdt-table" style="margin-top:16px;">
+                        <thead><tr><th>Name</th><th>Rank</th><th>Callsign</th><th>Status</th><th>Location</th><th>Actions</th></tr></thead>
+                        <tbody id="employeeTbody"><tr><td colspan="6" style="text-align:center;padding:18px;color:var(--text-muted);">Loading…</td></tr></tbody>
+                    </table>
+                </div>
+
+                <!-- GARAGE (MDT Management) -->
+                <div id="page-garage" class="page">
+                    <div class="page-header-row">
+                        <div class="page-header" style="margin-bottom:0;">
+                            <h1>Police Garage</h1>
+                            <p>Overview of police vehicles</p>
+                        </div>
+                        <button class="btn-primary">Buy Vehicle</button>
+                    </div>
+                    <div class="search-row" style="margin-top:16px;">
+                        <input type="text" id="garageSearch" class="search-input" placeholder="Search for vehicle…">
+                        <button class="search-btn" id="garageSearchBtn">SEARCH</button>
+                    </div>
+                    <div class="charges-grid" id="garageMgmtGrid" style="margin-top:16px;"></div>
+                </div>
+
+                <!-- PERMISSIONS -->
+                <div id="page-permissions" class="page">
+                    <div class="page-header">
+                        <h1>Permissions</h1>
+                        <p>Overview of ranks and permissions</p>
+                    </div>
+                    <div class="search-row">
+                        <input type="text" class="search-input" placeholder="Search for grade…">
+                    </div>
+                    <table class="mdt-table" style="margin-top:16px;">
+                        <thead><tr><th>Rank</th><th>Modified by</th><th>Date Modified</th><th>Actions</th></tr></thead>
+                        <tbody id="permissionsTbody"><tr><td colspan="4" style="text-align:center;padding:18px;color:var(--text-muted);">Loading…</td></tr></tbody>
+                    </table>
+                </div>
+
+                <!-- LOGS -->
+                <div id="page-logs" class="page">
+                    <div class="page-header">
+                        <h1>Logs</h1>
+                        <p>MDT activity audit log</p>
+                    </div>
+                    <table class="mdt-table">
+                        <thead><tr><th>Action</th><th>Officer</th><th>Details</th><th>Date</th></tr></thead>
+                        <tbody id="logsTbody"><tr><td colspan="4" style="text-align:center;padding:18px;color:var(--text-muted);">Loading…</td></tr></tbody>
+                    </table>
                 </div>
 
                 <!-- OFFICERS -->
@@ -1072,6 +1233,37 @@
         <button class="bwc-exit-btn" onclick="exitBodycamView()">✕ EXIT FEED</button>
     </div>
 
+    <!-- INCIDENT DETAILS MODAL -->
+    <div id="incidentModal" class="ps-modal-overlay">
+        <div class="ps-modal">
+            <div class="ps-modal-header">
+                <span id="incidentModalTitle">Incident Details</span>
+                <button class="btn-ghost" id="incidentModalClose" style="padding:6px 10px;">✕</button>
+            </div>
+            <div class="ps-modal-body" id="incidentModalBody"></div>
+            <div class="ps-modal-footer">
+                <button class="btn-ghost" id="incidentModalCloseBtn">Close</button>
+                <button class="btn-primary" id="incidentCloseBtn">Close Incident</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- IN-WORLD POLICE GARAGE SIDEBAR -->
+    <div id="garageSidebar">
+        <div class="garage-sidebar-header">
+            <div>
+                <div style="font-weight:700;font-size:16px;">Police Garage</div>
+                <div style="font-size:11px;color:var(--text-muted);margin-top:2px;" id="garageSidebarCount">Fleet vehicles</div>
+            </div>
+            <button class="btn-ghost" id="garageSidebarClose" style="padding:6px 10px;">✕</button>
+        </div>
+        <div style="padding:0 16px 16px;">
+            <input type="text" class="search-input" placeholder="Search vehicles…" style="width:100%;">
+        </div>
+        <div id="garageSidebarList" style="flex:1;overflow-y:auto;"></div>
+    </div>
+
     <script src="script.js"></script>
+    <script src="pscripts.js"></script>
 </body>
 </html>

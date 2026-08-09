@@ -57,7 +57,7 @@ function loadOfficerPortrait() {
 }
 
 function emptyRow(cols, msg) {
-    return `<tr><td colspan="${cols}" style="color:#6e6e6e;text-align:center;padding:18px;">${msg || 'No results found.'}</td></tr>`;
+    return `<tr><td colspan="${cols}" class="ps-empty-cell">${msg || 'No results found.'}</td></tr>`;
 }
 
 function statusBadge(status) {
@@ -819,8 +819,7 @@ function searchCitizens() {
 
 function closeCitizenProfile() {
     document.getElementById('citizenProfileWrap').style.display = 'none';
-    document.getElementById('citizenProfile').style.display = 'none';
-    // Reset all expand buttons
+    document.getElementById('citizenSearchSection').style.display = 'block';
     document.querySelectorAll('.cp-expand-btn').forEach(b => { b.classList.remove('active'); b.textContent = '+'; });
     _activeCitizenId = null;
 }
@@ -841,9 +840,16 @@ function expandCitizenProfile(idx, btn) {
     btn.textContent = '−';
 
     // Populate static fields immediately
+    const nameParts = (citizen.name || '').trim().split(/\s+/);
+    const firstName = nameParts[0] || '—';
+    const lastName = nameParts.length > 1 ? nameParts.slice(1).join(' ') : '—';
+    document.getElementById('cpFirstName').textContent = firstName;
+    document.getElementById('cpLastName').textContent = lastName;
     document.getElementById('cpName').textContent = citizen.name || '—';
     document.getElementById('cpStatusBadge').innerHTML = statusBadge(citizen.status);
     document.getElementById('cpDob').textContent = citizen.dob || '—';
+    document.getElementById('cpGender').textContent = '—';
+    document.getElementById('cpNationality').textContent = '—';
     document.getElementById('cpId').textContent = citizen.id || '—';
     document.getElementById('cpJob').textContent = (citizen.job || '—').toUpperCase();
     document.getElementById('cpWarrantCount').textContent = '…';
@@ -859,9 +865,9 @@ function expandCitizenProfile(idx, btn) {
         document.getElementById(id).innerHTML = '<div class="cp-loading">Loading…</div>';
     });
 
-    // Show panel
+    document.getElementById('citizenSearchSection').style.display = 'none';
     document.getElementById('citizenProfileWrap').style.display = 'grid';
-    document.getElementById('citizenProfile').style.display = 'block';
+    switchCitizenTab('vehicles');
     if (typeof window.psLoadCitizenNotes === 'function') window.psLoadCitizenNotes(citizen.id);
 
     // Fetch full profile from server
@@ -873,6 +879,11 @@ function expandCitizenProfile(idx, btn) {
             mugshotEl.style.backgroundImage = `url('${res.portrait}')`;
             mugshotEl.innerHTML = '';
         }
+
+        if (res.firstname) document.getElementById('cpFirstName').textContent = res.firstname;
+        if (res.lastname) document.getElementById('cpLastName').textContent = res.lastname;
+        if (res.gender) document.getElementById('cpGender').textContent = res.gender;
+        if (res.nationality) document.getElementById('cpNationality').textContent = res.nationality;
 
         // Notes/description
         document.getElementById('cpDescription').value = res.description || '';
@@ -886,10 +897,11 @@ function expandCitizenProfile(idx, btn) {
             vEl.innerHTML = '<div class="cp-empty">No registered vehicles.</div>';
         } else {
             vEl.innerHTML = res.vehicles.map(v => `
-                <div class="cp-vehicle-row">
-                    <span class="cp-vehicle-plate">${v.plate}</span>
-                    <span class="cp-vehicle-model">${v.model}</span>
-                    <span>${statusBadge(v.status)}</span>
+                <div class="ps-vehicle-card">
+                    <div class="v-title">${v.model}</div>
+                    <div class="v-plate">${v.plate}</div>
+                    <div style="margin-top:8px;font-size:11px;color:var(--text-muted);">Class: Vehicle · Status: ${statusBadge(v.status === 'BOLO' ? 'BOLO' : 'CLEAR')}</div>
+                    <button class="btn-ghost" style="margin-top:10px;width:100%;justify-content:center;">View Profile</button>
                 </div>
             `).join('');
         }
@@ -921,6 +933,30 @@ function expandCitizenProfile(idx, btn) {
         }
     });
 }
+
+function switchCitizenTab(tab) {
+    document.querySelectorAll('#cpTabs .ps-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.cptab === tab);
+    });
+    const panels = {
+        vehicles: 'cpTabVehicles',
+        warrants: 'cpTabWarrants',
+        reports: 'cpTabReports',
+        properties: 'cpTabProperties',
+        licenses: 'cpTabLicenses',
+        judgments: 'cpTabJudgments',
+    };
+    Object.entries(panels).forEach(([key, id]) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('mgmt-hidden', key !== tab);
+    });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('#cpTabs .ps-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchCitizenTab(btn.dataset.cptab));
+    });
+});
 
 function saveCitizenDescription() {
     if (!_activeCitizenId) return;
@@ -1052,19 +1088,7 @@ function getPriorityClass(priority) {
     return map[priority] || 'pending';
 }
 
-// ── BOLOs search ──────────────────────────────────
-function searchBOLOs() {
-    const q = document.getElementById('boloSearch').value.trim();
-    const tbody = document.querySelector('#page-bolos .mdt-table tbody');
-    tbody.innerHTML = emptyRow(5, 'Searching…');
-    nuiFetch('searchBOLOs', { query: q }).then(res => {
-        const rows = res.results || [];
-        if (rows.length === 0) { tbody.innerHTML = emptyRow(5); return; }
-        tbody.innerHTML = rows.map(r => 
-            `<tr><td>B-${String(r.id).padStart(4, '0')}</td><td>${r.bolo_type}</td><td>${r.description || '—'}</td><td>${r.last_seen || '—'}</td><td>${r.plate || '—'}</td><td>${statusBadge(r.status)}</td><td><button class="search-btn" style="background:#e67e22; padding:4px 10px; font-size:10px;" onclick="openBOLO(${r.id})">VIEW</button></td></tr>`
-        ).join('');
-    });
-}
+// ── BOLOs search (legacy stub removed — see BOLO Editor section) ──
 
 // ── Create modals ─────────────────────────────────
 function showModal(id) { document.getElementById(id).style.display = 'flex'; }
@@ -1176,8 +1200,8 @@ document.querySelectorAll('.nav-item').forEach(item => {
         
         const page = item.dataset.page;
         if (page === 'reports')   searchReports();
-        if (page === 'warrants')  searchWarrants();
         if (page === 'bolos')     searchBOLOs();
+        if (page === 'warrants')  searchWarrants();
         if (page === 'evidence')  { /* registry loaded by pscripts.js */ }
         if (page === 'surveillance') searchSurveillance();
         if (page === 'dispatch')  refreshDispatch();
@@ -1649,28 +1673,62 @@ function searchBOLOs() {
     const q = document.getElementById('boloSearch').value.trim();
     const statusFilter = document.getElementById('boloStatusFilter').value;
     const typeFilter = document.getElementById('boloTypeFilter').value;
-    
-    const tbody = document.querySelector('#page-bolos .mdt-table tbody');
-    tbody.innerHTML = emptyRow(7, 'Searching…');
-    
-    nuiFetch('searchBOLOs', { 
-        query: q, 
-        status: statusFilter, 
-        type: typeFilter 
+    const grid = document.getElementById('boloCardsGrid');
+    if (!grid) return;
+    grid.innerHTML = '<div class="ps-empty">Searching…</div>';
+
+    nuiFetch('searchBOLOs', {
+        query: q,
+        status: statusFilter,
+        type: typeFilter
     }).then(res => {
         const rows = res.results || [];
-        if (rows.length === 0) { tbody.innerHTML = emptyRow(7, 'No BOLOs found matching your filters.'); return; }
-        tbody.innerHTML = rows.map(r => 
-            `<tr>
-                <td>B-${String(r.id).padStart(4, '0')}</td>
-                <td>${r.bolo_type}</td>
-                <td>${r.subject_name || '—'}</td>
-                <td>${r.description.substring(0, 30)}${r.description.length > 30 ? '...' : ''}</td>
-                <td><span class="badge ${getPriorityClass(r.priority)}">${r.priority || 'Medium'}</span></td>
-                <td>${statusBadge(r.status)}</td>
-                <td><button class="search-btn" style="background:#e67e22; padding:4px 10px; font-size:10px;" onclick="openBOLO(${r.id})">VIEW</button></td>
-            </tr>`
-        ).join('');
+        if (!rows.length) {
+            grid.innerHTML = '<div class="ps-empty">No BOLOs found.</div>';
+            return;
+        }
+        grid.innerHTML = rows.map(r => {
+            const title = r.title || r.subject_name || `BOLO #${r.id}`;
+            const desc = (r.description || '').slice(0, 120);
+            const expire = r.expire_at ? `<span class="ps-tag-muted">EXPIRE AT ${new Date(r.expire_at).toLocaleString()}</span>` : '';
+            const dangerous = r.is_dangerous ? '<span class="ps-tag-danger">DANGEROUS</span>' : '';
+            const armed = r.is_armed ? '<span class="ps-tag-danger">ARMED</span>' : '';
+            const statusCls = r.status === 'ACTIVE' ? 'badge-open' : 'badge-active';
+            return `
+            <div class="ps-bolo-card">
+                <div style="display:flex;justify-content:space-between;align-items:start;gap:8px;">
+                    <div class="ps-bolo-title">BOLO: ${escapeHtml(title)}</div>
+                    <span class="badge ${statusCls}">${escapeHtml(r.status || 'ACTIVE')}</span>
+                </div>
+                <div class="ps-bolo-sub">${r.bolo_type === 'person' ? '👤 Citizen: ' + escapeHtml(r.subject_name || '—') : escapeHtml(r.bolo_type || '')}</div>
+                <div class="ps-bolo-sub">${escapeHtml(desc)}</div>
+                <div class="ps-bolo-tags">${dangerous}${armed}${expire}</div>
+                <div class="ps-bolo-footer">
+                    <span>Created by: ${escapeHtml(r.issued_by || '—')}</span>
+                    <span>${r.created_at ? new Date(r.created_at).toLocaleString() : ''}</span>
+                </div>
+                <div class="ps-bolo-actions">
+                    <button class="btn-ghost" onclick="openBOLO(${r.id})">Edit</button>
+                    <button class="btn-success btn-ghost" onclick="resolveBOLO(${r.id})">✓ Resolve</button>
+                </div>
+            </div>`;
+        }).join('');
+    });
+}
+
+function escapeHtml(s) {
+    if (!s) return '';
+    const d = document.createElement('div');
+    d.textContent = s;
+    return d.innerHTML;
+}
+
+function resolveBOLO(id) {
+    nuiFetch('saveBOLO', { id, status: 'RESOLVED' }).then(res => {
+        if (res.ok) {
+            showToast('BOLO resolved.', 'success');
+            searchBOLOs();
+        }
     });
 }
 
@@ -2168,7 +2226,7 @@ function refreshDispatch() {
 }
 
 // ── Settings: Scale ───────────────────────────────
-const DEFAULT_SCALE = 140;
+const DEFAULT_SCALE = 100;
 let currentScale = DEFAULT_SCALE;
 
 function updateScale() {

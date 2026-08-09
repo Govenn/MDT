@@ -8,7 +8,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="pscripts.css">
 </head>
 <body>
 
@@ -61,6 +60,7 @@
     <!-- MAIN TABLET -->
     <div id="tablet" style="display: none;">
         <div id="toastContainer" class="toast-container"></div>
+        <span id="dispatchChannel" class="mgmt-hidden"></span>
         <!-- TOP BAR -->
         <div id="topbar">
             <div class="topbar-spacer"></div>
@@ -172,14 +172,6 @@
                         <svg viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg>
                         Logs
                     </div>
-                    <div class="nav-item" data-page="surveillance">
-                        <svg viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>
-                        Surveillance
-                    </div>
-                    <div class="nav-item" data-page="settings">
-                        <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L3.16 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
-                        Settings
-                    </div>
                 </nav>
 
                 <div class="sidebar-profile">
@@ -247,87 +239,76 @@
                         <h1>Citizens Database</h1>
                         <p>Database of every citizen in city</p>
                     </div>
-                    <div class="search-row">
-                        <div style="position: relative; flex: 1;">
-                            <input type="text" id="citizenSearch" class="search-input" placeholder="Enter a name or ID to search..." oninput="handleCitizenSearch(this.value)">
-                            <div id="citizenSearchSuggestions" class="suggestions-box"></div>
-                        </div>
-                        <button class="search-btn" onclick="searchCitizens()">SEARCH</button>
-                    </div>
-                    <table class="mdt-table" id="citizenTable">
-                        <thead><tr><th>Name</th><th>DOB</th><th>Job</th><th>Status</th><th style="width:40px;"></th></tr></thead>
-                        <tbody id="citizenTbody"><tr><td colspan="5" style="color:#6e6e6e;text-align:center;padding:18px;">Enter a name or ID to search.</td></tr></tbody>
-                    </table>
-
-                    <div id="citizenProfileWrap" class="profile-layout" style="display:none;">
-                    <!-- CITIZEN PROFILE PANEL -->
-                    <div id="citizenProfile" class="citizen-profile">
-                        <div class="cp-header">
-                            <div class="cp-title-row">
-                                <span class="cp-name" id="cpName">—</span>
-                                <span class="cp-status" id="cpStatusBadge"></span>
+                    <div id="citizenSearchSection">
+                        <div class="search-row">
+                            <div style="position:relative;flex:1;">
+                                <input type="text" id="citizenSearch" class="search-input" placeholder="Search for citizens…" oninput="handleCitizenSearch(this.value)">
+                                <div id="citizenSearchSuggestions" class="suggestions-box" style="display:none;"></div>
                             </div>
-                            <button class="cp-close-btn" onclick="closeCitizenProfile()">✕ CLOSE</button>
+                            <button class="search-btn" onclick="searchCitizens()">SEARCH</button>
                         </div>
-
-                        <div class="cp-body">
-                            <!-- LEFT: Photo + core info + description -->
-                            <div class="cp-left">
-                                <div class="cp-mugshot-wrap">
-                                    <div class="cp-mugshot" id="cpMugshot">
-                                        <div class="cp-mugshot-placeholder">NO PHOTO ON FILE</div>
-                                    </div>
-                                </div>
-
-                                <div class="cp-info-grid">
-                                    <div class="cp-info-item"><span class="cp-info-label">DOB</span><span class="cp-info-value" id="cpDob">—</span></div>
-                                    <div class="cp-info-item"><span class="cp-info-label">JOB</span><span class="cp-info-value" id="cpJob">—</span></div>
-                                    <div class="cp-info-item"><span class="cp-info-label">WARRANTS</span><span class="cp-info-value" id="cpWarrantCount">—</span></div>
-                                    <div class="cp-info-item cp-info-wide"><span class="cp-info-label">ID</span><span class="cp-info-value" id="cpId">—</span></div>
-                                </div>
-
-                                <div class="cp-section-label">OFFICER NOTES</div>
-                                <textarea id="cpDescription" class="cp-textarea" placeholder="No notes on file. Click save to add."></textarea>
-                                <button class="search-btn cp-save-btn" onclick="saveCitizenDescription()">SAVE NOTES</button>
-                            </div>
-
-                            <!-- RIGHT: Vehicles, Reports, Warrants -->
-                            <div class="cp-right">
-                                <div class="cp-section">
-                                    <div class="cp-section-label">REGISTERED VEHICLES</div>
-                                    <div id="cpVehicles" class="cp-list-area">
-                                        <div class="cp-loading">Loading…</div>
-                                    </div>
-                                </div>
-
-                                <div class="cp-section">
-                                    <div class="cp-section-label">REPORTS INVOLVED IN</div>
-                                    <div id="cpReports" class="cp-list-area">
-                                        <div class="cp-loading">Loading…</div>
-                                    </div>
-                                </div>
-
-                                <div class="cp-section">
-                                    <div class="cp-section-label">WARRANTS</div>
-                                    <div id="cpWarrants" class="cp-list-area">
-                                        <div class="cp-loading">Loading…</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        <table class="mdt-table" id="citizenTable">
+                            <thead><tr><th>Name</th><th>DOB</th><th>Job</th><th>Status</th><th></th></tr></thead>
+                            <tbody id="citizenTbody"><tr><td colspan="5" class="ps-empty-cell">Enter a name or ID to search.</td></tr></tbody>
+                        </table>
                     </div>
 
-                    <div class="notes-panel" id="citizenNotesPanel">
-                        <div class="notes-panel-header">
-                            <div>
-                                <div style="font-weight:600;font-size:14px;">Notes</div>
-                                <div style="font-size:11px;color:var(--text-muted);">Overview of citizen notes</div>
+                    <div id="citizenProfileWrap" class="ps-profile-layout" style="display:none;">
+                        <div class="ps-profile-main">
+                            <div class="ps-citizen-card">
+                                <div class="cp-mugshot ps-citizen-photo" id="cpMugshot">
+                                    <div class="cp-mugshot-placeholder">NO PHOTO</div>
+                                </div>
+                                <div class="ps-citizen-grid">
+                                    <div class="ps-citizen-field"><div class="label">First Name</div><div class="value" id="cpFirstName">—</div></div>
+                                    <div class="ps-citizen-field"><div class="label">Last Name</div><div class="value" id="cpLastName">—</div></div>
+                                    <div class="ps-citizen-field"><div class="label">Date of Birth</div><div class="value" id="cpDob">—</div></div>
+                                    <div class="ps-citizen-field"><div class="label">Gender</div><div class="value" id="cpGender">—</div></div>
+                                    <div class="ps-citizen-field"><div class="label">Nationality</div><div class="value" id="cpNationality">—</div></div>
+                                    <div class="ps-citizen-field"><div class="label">Job</div><div class="value" id="cpJob">—</div></div>
+                                    <div class="ps-citizen-field" style="grid-column:1/-1;"><div class="label">Citizen ID</div><div class="value" id="cpId">—</div></div>
+                                </div>
                             </div>
-                            <button class="btn-primary" id="createCitizenNoteBtn" style="padding:8px 12px;font-size:11px;">+ Create Note</button>
+                            <div style="display:flex;justify-content:flex-end;margin-top:8px;">
+                                <button class="btn-ghost" onclick="closeCitizenProfile()">← Back to search</button>
+                            </div>
+                            <div class="ps-tabs" id="cpTabs">
+                                <button type="button" class="ps-tab active" data-cptab="vehicles">Vehicles</button>
+                                <button type="button" class="ps-tab" data-cptab="properties">Properties</button>
+                                <button type="button" class="ps-tab" data-cptab="licenses">Licenses</button>
+                                <button type="button" class="ps-tab" data-cptab="judgments">Judgments</button>
+                                <button type="button" class="ps-tab" data-cptab="warrants">Warrants</button>
+                                <button type="button" class="ps-tab" data-cptab="reports">Reports</button>
+                            </div>
+                            <div class="ps-tab-panel" id="cpTabVehicles">
+                                <div id="cpVehicles"><div class="cp-loading">Loading…</div></div>
+                            </div>
+                            <div class="ps-tab-panel mgmt-hidden" id="cpTabWarrants">
+                                <div id="cpWarrants"><div class="cp-loading">Loading…</div></div>
+                            </div>
+                            <div class="ps-tab-panel mgmt-hidden" id="cpTabReports">
+                                <div id="cpReports"><div class="cp-loading">Loading…</div></div>
+                            </div>
+                            <div class="ps-tab-panel mgmt-hidden" id="cpTabProperties"><div class="ps-empty">No properties on file.</div></div>
+                            <div class="ps-tab-panel mgmt-hidden" id="cpTabLicenses"><div class="ps-empty">No licenses on file.</div></div>
+                            <div class="ps-tab-panel mgmt-hidden" id="cpTabJudgments"><div class="ps-empty">No judgments on file.</div></div>
+                            <span id="cpName" class="mgmt-hidden"></span>
+                            <span id="cpStatusBadge" class="mgmt-hidden"></span>
+                            <span id="cpWarrantCount" class="mgmt-hidden"></span>
+                            <textarea id="cpDescription" class="mgmt-hidden"></textarea>
                         </div>
-                        <div id="citizenNotesList" style="max-height:480px;overflow-y:auto;"></div>
+                        <div class="notes-panel" id="citizenNotesPanel">
+                            <div class="notes-panel-header">
+                                <div>
+                                    <div style="font-weight:600;font-size:14px;">Notes</div>
+                                    <div style="font-size:11px;color:var(--text-muted);">Overview of citizen notes</div>
+                                </div>
+                                <button class="btn-primary" id="createCitizenNoteBtn" style="padding:8px 12px;font-size:11px;">+ Create Note</button>
+                            </div>
+                            <div id="citizenNotesList" style="max-height:520px;overflow-y:auto;"></div>
+                        </div>
                     </div>
-                    </div>
+                    <div id="citizenProfile" class="mgmt-hidden"></div>
                 </div>
 
                 <!-- VEHICLES -->
@@ -565,23 +546,25 @@
 
                 <!-- BOLOs -->
                 <div id="page-bolos" class="page">
-                    <div class="page-header">
-                        <h1>BOLOs</h1>
-                        <p>Be on the lookout alerts</p>
+                    <div class="page-header-row">
+                        <div class="page-header" style="margin-bottom:0;">
+                            <h1>BOLOs</h1>
+                            <p>View and manage Be On The Lookout Alerts</p>
+                        </div>
+                        <button class="btn-primary" onclick="openNewBOLO()">+ Create BOLO</button>
                     </div>
                     
-                    <!-- BOLO List View -->
                     <div id="boloListView">
-                        <div class="search-row">
-                            <input type="text" id="boloSearch" class="search-input" placeholder="Search BOLOs by subject, description, or plate…">
-                            <select id="boloStatusFilter" class="search-input" style="max-width: 150px;">
-                                <option value="">All Statuses</option>
+                        <div class="search-row" style="margin-top:12px;">
+                            <input type="text" id="boloSearch" class="search-input" placeholder="Search for BOLO…">
+                            <select id="boloStatusFilter" class="search-input" style="max-width:160px;">
+                                <option value="">Filter</option>
                                 <option value="ACTIVE">Active</option>
                                 <option value="EXPIRED">Expired</option>
                                 <option value="CANCELLED">Cancelled</option>
                                 <option value="RESOLVED">Resolved</option>
                             </select>
-                            <select id="boloTypeFilter" class="search-input" style="max-width: 150px;">
+                            <select id="boloTypeFilter" class="search-input" style="max-width:160px;">
                                 <option value="">All Types</option>
                                 <option value="person">Person</option>
                                 <option value="vehicle">Vehicle</option>
@@ -589,12 +572,8 @@
                                 <option value="other">Other</option>
                             </select>
                             <button class="search-btn" onclick="searchBOLOs()">SEARCH</button>
-                            <button class="search-btn" style="background:#e67e22;" onclick="openNewBOLO()">+ NEW BOLO</button>
                         </div>
-                        <table class="mdt-table">
-                            <thead><tr><th>BOLO #</th><th>Type</th><th>Subject</th><th>Description</th><th>Priority</th><th>Status</th><th>Actions</th></tr></thead>
-                            <tbody><tr><td colspan="7" style="color:#6e6e6e;text-align:center;padding:18px;">Loading…</td></tr></tbody>
-                        </table>
+                        <div id="boloCardsGrid" class="ps-card-grid" style="margin-top:16px;"></div>
                     </div>
                     
                     <!-- BOLO Editor View -->
@@ -1002,7 +981,7 @@
                         <div class="panel-header">Interface Scale</div>
                         <div style="padding: 18px; display: flex; align-items: center; gap: 15px;">
                             <button class="search-btn" id="scaleDownBtn" style="width: 40px; font-size: 16px;">-</button>
-                            <span id="scaleDisplay" style="font-size: 14px; font-weight: 600; color: var(--text-primary); min-width: 60px; text-align: center;">140%</span>
+                            <span id="scaleDisplay" style="font-size: 14px; font-weight: 600; color: var(--text-primary); min-width: 60px; text-align: center;">100%</span>
                             <button class="search-btn" id="scaleUpBtn" style="width: 40px; font-size: 16px;">+</button>
                             <button class="search-btn" id="scaleResetBtn" style="background: var(--text-muted); margin-left: 10px; font-size: 10px;">RESET</button>
                         </div>

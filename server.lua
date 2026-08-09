@@ -477,25 +477,6 @@ lib.callback.register('police_mdt:lookupWarrants', function(source, query, statu
     return rows or {}
 end)
 
-lib.callback.register('police_mdt:lookupBOLOs', function(source, query)
-    local rows
-    if query and query ~= '' then
-        local like = '%' .. query .. '%'
-        rows = MySQL.query.await([[
-            SELECT id, bolo_type, subject_name, description, last_seen, plate, issued_by, status,
-                   DATE_FORMAT(created_at, '%Y-%m-%d') AS date
-            FROM `mdt_bolos`
-            WHERE `subject_name` LIKE ? OR `description` LIKE ? OR `plate` LIKE ?
-            ORDER BY created_at DESC LIMIT 50
-        ]], { like, like, like })
-    else
-        rows = MySQL.query.await([[
-            SELECT id, bolo_type, subject_name, description, last_seen, plate, issued_by, status,
-                   DATE_FORMAT(created_at, '%Y-%m-%d') AS date
-            FROM `mdt_bolos`
-            ORDER BY created_at DESC LIMIT 50
-        ]], {})
-    end
     return rows or {}
 end)
 
@@ -505,7 +486,6 @@ lib.callback.register('police_mdt:getRoster', function(source)
         local pid = tonumber(playerId)
         local job = getPlayerJob(pid)
         if isAllowedJob(job) then
-            -- Get their identifier to check the database
             local identifier = nil
             if FrameworkName == 'esx' then
                 local xPlayer = Framework.GetPlayerFromId(pid)
@@ -521,13 +501,13 @@ lib.callback.register('police_mdt:getRoster', function(source)
                 if row then assignment = row.assignment end
             end
 
-            table.insert(roster, { 
-                id = pid, 
-                name = getPlayerCharName(pid), 
+            table.insert(roster, {
+                id = pid,
+                name = getPlayerCharName(pid),
                 job = job,
-                grade = getPlayerGradeLabel(pid), 
+                grade = getPlayerGradeLabel(pid),
                 status = 'ON DUTY',
-                assignment = assignment 
+                assignment = assignment
             })
         end
     end
@@ -725,7 +705,7 @@ lib.callback.register('police_mdt:lookupBOLOs', function(source, query, statusFi
     end
     
     local rows = MySQL.query.await(string.format(
-        'SELECT id, bolo_type, subject_name, description, plate, priority, status, DATE_FORMAT(created_at, \'%%Y-%%m-%%d\') AS date FROM `mdt_bolos` %s ORDER BY created_at DESC LIMIT 100',
+        'SELECT id, title, bolo_type, subject_name, description, plate, priority, status, issued_by, is_dangerous, is_armed, expire_at, created_at FROM `mdt_bolos` %s ORDER BY created_at DESC LIMIT 100',
         whereClause
     ), params)
     
@@ -1049,6 +1029,14 @@ lib.callback.register('police_mdt:getCitizenProfile', function(source, identifie
     if not isAllowedJob(getPlayerJob(source)) then return {} end
     if not identifier then return {} end
 
+    local profileRow = nil
+    if FrameworkName == 'esx' then
+        profileRow = MySQL.single.await(
+            'SELECT firstname, lastname, COALESCE(sex, "") AS gender FROM `users` WHERE identifier = ? LIMIT 1',
+            { identifier }
+        )
+    end
+
     -- Portrait / mugshot
     local portraitRow = MySQL.single.await('SELECT `portrait_data` FROM `mdt_portraits` WHERE `identifier` = ?', { identifier })
     local portrait = portraitRow and portraitRow.portrait_data or nil
@@ -1118,7 +1106,12 @@ lib.callback.register('police_mdt:getCitizenProfile', function(source, identifie
         table.insert(warrants, { charge = w.charge, status = w.status, issued_by = w.issued_by, date = w.date })
     end
 
-    return { portrait = portrait, description = description, vehicles = vehicles, reports = reports, warrants = warrants }
+    return { portrait = portrait, description = description, vehicles = vehicles, reports = reports, warrants = warrants,
+        firstname = profileRow and profileRow.firstname or nil,
+        lastname = profileRow and profileRow.lastname or nil,
+        gender = profileRow and profileRow.gender or nil,
+        nationality = profileRow and profileRow.nationality or nil,
+    }
 end)
 
 -- SAVE CITIZEN OFFICER NOTES

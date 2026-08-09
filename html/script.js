@@ -57,7 +57,7 @@ function loadOfficerPortrait() {
 }
 
 function emptyRow(cols, msg) {
-    return `<tr><td colspan="${cols}" style="color:#566b80;text-align:center;padding:18px;">${msg || 'No results found.'}</td></tr>`;
+    return `<tr><td colspan="${cols}" style="color:#6e6e6e;text-align:center;padding:18px;">${msg || 'No results found.'}</td></tr>`;
 }
 
 function statusBadge(status) {
@@ -648,7 +648,7 @@ function renderBodycamList(bodycams) {
     const tbody = document.getElementById('bodycamTbody');
     if (!tbody) return;
     if (!bodycams || bodycams.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="4" style="color:#566b80;text-align:center;padding:18px;">No active bodycams.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="4" style="color:#6e6e6e;text-align:center;padding:18px;">No active bodycams.</td></tr>';
         return;
     }
     tbody.innerHTML = bodycams.map(b => `
@@ -693,12 +693,12 @@ function applyDashboardData(d) {
 function loadRecentActivity() {
     const list = document.getElementById('recentActivityList');
     if (!list) return;
-    list.innerHTML = '<div style="padding:18px; text-align:center; color:#566b80; font-size:11px;">Loading activity…</div>';
+    list.innerHTML = '<div style="padding:18px; text-align:center; color:#6e6e6e; font-size:11px;">Loading activity…</div>';
     
     nuiFetch('getRecentActivity', {}).then(res => {
         const acts = res.activities || [];
         if (acts.length === 0) {
-            list.innerHTML = '<div style="padding:18px; text-align:center; color:#566b80; font-size:11px;">No recent activity.</div>';
+            list.innerHTML = '<div style="padding:18px; text-align:center; color:#6e6e6e; font-size:11px;">No recent activity.</div>';
             return;
         }
         let html = '';
@@ -951,7 +951,7 @@ function handleCitizenSearch(query) {
                 const safeId = item.id.replace(/'/g, "\\'");
                 html += `<div class="suggestion-item" onclick="selectCitizenSuggestion('${safeName}', '${safeId}')">
                             ${item.name} 
-                            <span style="color:#566b80; font-size:10px; float:right;">ID: ${item.id}</span>
+                            <span style="color:#6e6e6e; font-size:10px; float:right;">ID: ${item.id}</span>
                          </div>`;
             });
 
@@ -997,7 +997,7 @@ function searchReports() {
                 <td>${r.officer}</td>
                 <td>${r.date || '—'}</td>
                 <td>${statusBadge(r.status)}</td>
-                <td><button class="search-btn" style="background:#2a6496; padding:4px 10px; font-size:10px;" onclick="openReport(${r.id})">VIEW</button></td>
+                <td><button class="search-btn" style="background:#3d3d3d; padding:4px 10px; font-size:10px;" onclick="openReport(${r.id})">VIEW</button></td>
             </tr>`
         ).join('');
     });
@@ -1342,12 +1342,12 @@ function removeInvolvedOfficer(index) {
 function renderInvolvedOfficers() {
     const list = document.getElementById('officerList');
     if (involvedOfficers.length === 0) {
-        list.innerHTML = '<div style="color:#566b80; font-size:11px; text-align:center; padding:10px;">No officers added</div>';
+        list.innerHTML = '<div style="color:#6e6e6e; font-size:11px; text-align:center; padding:10px;">No officers added</div>';
         return;
     }
     list.innerHTML = involvedOfficers.map((name, i) => `
-        <div style="display:flex; justify-content:space-between; align-items:center; padding:8px; background:#0d1826; border:1px solid #1a2d45; border-radius:4px; margin-bottom:6px;">
-            <span style="font-size:11px; color:#c8d6e8;">${name}</span>
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:8px; background:#141414; border:1px solid #282828; border-radius:4px; margin-bottom:6px;">
+            <span style="font-size:11px; color:#d8d8d8;">${name}</span>
             <button onclick="removeInvolvedOfficer(${i})" style="background:none; border:none; color:#e74c3c; cursor:pointer; font-size:14px;">×</button>
         </div>
     `).join('');
@@ -1371,12 +1371,12 @@ function removeInvolvedCitizen(index) {
 function renderInvolvedCitizens() {
     const list = document.getElementById('citizenList');
     if (involvedCitizens.length === 0) {
-        list.innerHTML = '<div style="color:#566b80; font-size:11px; text-align:center; padding:10px;">No citizens added</div>';
+        list.innerHTML = '<div style="color:#6e6e6e; font-size:11px; text-align:center; padding:10px;">No citizens added</div>';
         return;
     }
     list.innerHTML = involvedCitizens.map((name, i) => `
-        <div style="display:flex; justify-content:space-between; align-items:center; padding:8px; background:#0d1826; border:1px solid #1a2d45; border-radius:4px; margin-bottom:6px;">
-            <span style="font-size:11px; color:#c8d6e8;">${name}</span>
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:8px; background:#141414; border:1px solid #282828; border-radius:4px; margin-bottom:6px;">
+            <span style="font-size:11px; color:#d8d8d8;">${name}</span>
             <button onclick="removeInvolvedCitizen(${i})" style="background:none; border:none; color:#e74c3c; cursor:pointer; font-size:14px;">×</button>
         </div>
     `).join('');
@@ -1400,14 +1400,14 @@ function removeEvidence(index) {
 function renderEvidence() {
     const list = document.getElementById('evidenceList');
     if (evidenceList.length === 0) {
-        list.innerHTML = '<div style="color:#566b80; font-size:11px; text-align:center; padding:20px; grid-column: 1/-1;">No evidence added</div>';
+        list.innerHTML = '<div style="color:#6e6e6e; font-size:11px; text-align:center; padding:20px; grid-column: 1/-1;">No evidence added</div>';
         return;
     }
     list.innerHTML = evidenceList.map((url, i) => `
-        <div style="position:relative; background:#0d1826; border:1px solid #1a2d45; border-radius:4px; overflow:hidden;">
+        <div style="position:relative; background:#141414; border:1px solid #282828; border-radius:4px; overflow:hidden;">
             <img src="${url}" style="width:100%; height:100px; object-fit:cover;" onerror="this.style.display='none'">
             <button onclick="removeEvidence(${i})" style="position:absolute; top:4px; right:4px; background:rgba(231,76,60,0.9); border:none; color:#fff; width:20px; height:20px; border-radius:50%; cursor:pointer; font-size:12px;">×</button>
-            <div style="padding:4px; font-size:9px; color:#566b80; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${url}</div>
+            <div style="padding:4px; font-size:9px; color:#6e6e6e; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${url}</div>
         </div>
     `).join('');
 }
@@ -1692,7 +1692,7 @@ function openNewEvidence() {
     document.getElementById('evidencePerpetrator').value = '';
     document.getElementById('evidenceOfficer').value = '';
     document.getElementById('evidenceNotes').value = '';
-    document.getElementById('evidenceItemsGrid').innerHTML = '<div style="grid-column: 1/-1; text-align:center; color:#566b80; font-size:11px; padding:20px;">Save the record to load locker contents from ox_inventory.</div>';
+    document.getElementById('evidenceItemsGrid').innerHTML = '<div style="grid-column: 1/-1; text-align:center; color:#6e6e6e; font-size:11px; padding:20px;">Save the record to load locker contents from ox_inventory.</div>';
     document.getElementById('lockerItemCount').textContent = '(0 items)';
 }
 
@@ -1726,7 +1726,7 @@ function renderEvidenceItems(items) {
     document.getElementById('lockerItemCount').textContent = `(${items.length} items)`;
     
     if (items.length === 0) {
-        grid.innerHTML = '<div style="grid-column: 1/-1; text-align:center; color:#566b80; font-size:11px; padding:20px;">Locker is empty.</div>';
+        grid.innerHTML = '<div style="grid-column: 1/-1; text-align:center; color:#6e6e6e; font-size:11px; padding:20px;">Locker is empty.</div>';
         return;
     }
 
@@ -1736,9 +1736,9 @@ function renderEvidenceItems(items) {
         const serial = item.metadata && item.metadata.serial ? `<div style="font-size:9px; color:#e67e22; margin-top:4px;">S/N: ${item.metadata.serial}</div>` : '';
         
         return `
-            <div style="background:#0d1826; border:1px solid #1a2d45; border-radius:4px; padding:10px; text-align:center;">
-                <div style="font-size:11px; font-weight:700; color:#c8d6e8; text-transform:uppercase;">${formattedName}</div>
-                <div style="font-size:10px; color:#566b80; margin-top:4px;">Qty: ${item.count}</div>
+            <div style="background:#141414; border:1px solid #282828; border-radius:4px; padding:10px; text-align:center;">
+                <div style="font-size:11px; font-weight:700; color:#d8d8d8; text-transform:uppercase;">${formattedName}</div>
+                <div style="font-size:10px; color:#6e6e6e; margin-top:4px;">Qty: ${item.count}</div>
                 ${serial}
             </div>
         `;
@@ -2159,7 +2159,8 @@ function refreshDispatch() {
 }
 
 // ── Settings: Scale ───────────────────────────────
-let currentScale = 100;
+const DEFAULT_SCALE = 140;
+let currentScale = DEFAULT_SCALE;
 
 function updateScale() {
     const scaleValue = currentScale / 100;
@@ -2178,9 +2179,9 @@ function updateScale() {
 function loadSettings() {
     const savedScale = localStorage.getItem('mdt_scale');
     if (savedScale) {
-        currentScale = parseInt(savedScale);
-        updateScale();
+        currentScale = parseInt(savedScale, 10);
     }
+    updateScale();
 }
 
 // Initialize settings on load
@@ -2198,7 +2199,7 @@ if (scaleUpBtn) scaleUpBtn.addEventListener('click', () => {
     if (currentScale < 150) { currentScale += 5; updateScale(); }
 });
 if (scaleResetBtn) scaleResetBtn.addEventListener('click', () => {
-    currentScale = 100; updateScale();
+    currentScale = DEFAULT_SCALE; updateScale();
 });
 
 // ── Settings: Dispatch Call Sound ─────────────────
@@ -2387,7 +2388,7 @@ function exitDispatchEditMode() {
     localStorage.setItem('mdt_dispatch_pos', JSON.stringify({ left: rect.left, top: rect.top }));
 
     const btn = document.getElementById('dispatchPositionBtn');
-    if (btn) { btn.textContent = 'CHANGE POSITION'; btn.style.background = '#2a6496'; }
+    if (btn) { btn.textContent = 'CHANGE POSITION'; btn.style.background = '#3d3d3d'; }
 
     // Restore real content + correct visibility (hidden while MDT is open)
     updateMiniDispatchUI();

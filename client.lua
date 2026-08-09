@@ -339,7 +339,7 @@ end)
 RegisterNUICallback('searchBOLOs', function(data, cb)
     lib.callback('police_mdt:lookupBOLOs', false, function(rows)
         cb({ results = rows or {} })
-    end, data.query or '')
+    end, data.query or '', data.status or '', data.type or '')
 end)
 
 -- REFRESH CALLBACKS

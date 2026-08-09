@@ -504,8 +504,7 @@
         permissions: loadPermissions,
         logs: loadLogs,
         garage: loadGarageManagement,
-        evidence: loadEvidenceRegistry,
-    };
+        bolos: () => { if (typeof searchBOLOs === 'function') searchBOLOs(); },
 
     document.querySelectorAll('.nav-item').forEach(item => {
         item.addEventListener('click', () => {

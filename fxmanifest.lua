@@ -23,7 +23,6 @@ ui_page 'html/index.html'
 files {
     'html/index.html',
     'html/style.css',
-    'html/pscripts.css',
     'html/script.js',
     'html/pscripts.js',
     'html/assets/*',

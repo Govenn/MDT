@@ -728,9 +728,13 @@ lib.callback.register('police_mdt:saveBOLO', function(source, data)
     local officerName = getPlayerCharName(source)
     
     if data.id and data.id > 0 then
-        MySQL.update.await('UPDATE `mdt_bolos` SET bolo_type = ?, subject_name = ?, description = ?, last_seen = ?, plate = ?, image_url = ?, priority = ?, status = ? WHERE id = ?', {
-            data.boloType, data.subjectName, data.description, data.lastSeen or '', data.plate or '', data.imageUrl or '', data.priority or 'Medium', data.status or 'ACTIVE', data.id
-        })
+        if data.status and not data.boloType and not data.description and not data.subjectName then
+            MySQL.update.await('UPDATE `mdt_bolos` SET `status` = ? WHERE `id` = ?', { data.status, data.id })
+        else
+            MySQL.update.await('UPDATE `mdt_bolos` SET bolo_type = ?, subject_name = ?, description = ?, last_seen = ?, plate = ?, image_url = ?, priority = ?, status = ? WHERE id = ?', {
+                data.boloType, data.subjectName, data.description, data.lastSeen or '', data.plate or '', data.imageUrl or '', data.priority or 'Medium', data.status or 'ACTIVE', data.id
+            })
+        end
         return { ok = true, id = data.id }
     else
         local id = MySQL.insert.await('INSERT INTO `mdt_bolos` (bolo_type, subject_name, description, last_seen, plate, image_url, priority, issued_by, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)', {

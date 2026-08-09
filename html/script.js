@@ -28,17 +28,20 @@ function showToast(message, type = 'info') {
 }
 
 // ── Officer Portrait ──────────────────────────────
+function setPortraitImage(url) {
+    const logoEl = document.getElementById('deptLogo');
+    const avatarEl = document.getElementById('sidebarAvatar');
+    if (logoEl) logoEl.style.backgroundImage = `url('${url}')`;
+    if (avatarEl) avatarEl.style.backgroundImage = `url('${url}')`;
+}
+
 function takePortrait() {
     showToast('Taking photo... Please wait.', 'info');
     
     nuiFetch('takePortrait', {}).then(res => {
         if (res.ok && res.image) {
             showToast('Portrait updated successfully!', 'success');
-            // Update the dept logo spot with the officer's portrait
-            const logoEl = document.getElementById('deptLogo');
-            if (logoEl) {
-                logoEl.style.backgroundImage = `url('${res.image}')`;
-            }
+            setPortraitImage(res.image);
         } else {
             showToast('Failed to take portrait.', 'error');
         }
@@ -48,10 +51,7 @@ function takePortrait() {
 function loadOfficerPortrait() {
     nuiFetch('getPortrait', {}).then(res => {
         if (res && res.image) {
-            const logoEl = document.getElementById('deptLogo');
-            if (logoEl) {
-                logoEl.style.backgroundImage = `url('${res.image}')`;
-            }
+            setPortraitImage(res.image);
         }
     });
 }
@@ -144,10 +144,15 @@ window.addEventListener('message', (event) => {
 
             if (data.department) {
                 const d = data.department;
-                if (d.nameLine1)       document.getElementById('deptLine1').textContent = d.nameLine1;
-                if (d.nameLine2)       document.getElementById('deptLine2').textContent = d.nameLine2;
-                if (d.motto)           document.getElementById('deptMotto').textContent = d.motto;
-                if (d.logoUrl)         document.getElementById('deptLogo').style.backgroundImage = `url('${d.logoUrl}')`;
+                const brandTitle = document.getElementById('deptLine2');
+                if (brandTitle) {
+                    const title = [d.nameLine1, d.nameLine2].filter(Boolean).join(' ').trim();
+                    if (title) brandTitle.textContent = title;
+                }
+                if (d.logoUrl) {
+                    const logoEl = document.getElementById('deptLogo');
+                    if (logoEl) logoEl.style.backgroundImage = `url('${d.logoUrl}')`;
+                }
                 if (d.dispatchChannel) document.getElementById('dispatchChannel').textContent = d.dispatchChannel;
             }
 
@@ -158,7 +163,7 @@ window.addEventListener('message', (event) => {
                 const gradeEl = document.getElementById('officerJob');
                 if (nameEl)  nameEl.textContent  = o.name || 'Unknown Officer';
                 if (idEl)    idEl.textContent    = '#' + (o.id || '0');
-                if (gradeEl) gradeEl.textContent = (o.grade || 'Unknown').toUpperCase();
+                if (gradeEl) gradeEl.textContent = o.grade || 'Officer';
                 if (o.name)  myOfficerName = o.name;
             }
 

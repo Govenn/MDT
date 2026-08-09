@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Police MDT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -59,17 +62,9 @@
         <div id="toastContainer" class="toast-container"></div>
         <!-- TOP BAR -->
         <div id="topbar">
-            <div class="dept-identity">
-                <div class="dept-logo" id="deptLogo"></div>
-                <div class="dept-text">
-                    <div class="line1" id="deptLine1">LOS SANTOS</div>
-                    <div class="line2" id="deptLine2">POLICE DEPARTMENT</div>
-                    <div class="motto" id="deptMotto">TO PROTECT AND TO SERVE</div>
-                </div>
-            </div>
-            <div class="topbar-center">LSPD • MDT</div>
+            <div class="topbar-spacer"></div>
             <div class="topbar-right">
-                <div>
+                <div class="topbar-clock-wrap">
                     <div class="clock" id="clock">--:--</div>
                     <div class="date-str" id="dateStr">-- --- ----</div>
                 </div>
@@ -80,22 +75,24 @@
         <div id="main">
             <!-- SIDEBAR -->
             <div id="sidebar">
-                <div class="officer-card">
-                    <div class="officer-label">OFFICER</div>
-                    <div class="officer-name" id="officerName">Loading…</div>
-                    <div class="officer-id" id="officerBadge">#—</div>
-                    <div class="officer-label" style="margin-top: 10px;">GRADE</div>
-                    <div class="officer-status" id="officerJob">ON DUTY</div>
-
-                    <button class="search-btn" style="width: 100%; margin-top: 12px; font-size: 10px; background: #2a2a2a;" onclick="takePortrait()">
-                        📷 UPDATE PORTRAIT
-                    </button>
+                <div class="sidebar-brand">
+                    <div class="sidebar-brand-row">
+                        <div class="dept-logo sidebar-logo" id="deptLogo"></div>
+                        <div class="sidebar-brand-text">
+                            <div class="sidebar-brand-title" id="deptLine2">Police Department</div>
+                            <div class="sidebar-brand-sub">Mobile Data Terminal</div>
+                        </div>
+                    </div>
                 </div>
-                <nav>
+
+                <nav class="sidebar-nav">
+                    <div class="nav-section-label">Overview</div>
                     <div class="nav-item active" data-page="dashboard">
                         <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
                         Dashboard
                     </div>
+
+                    <div class="nav-section-label">Records</div>
                     <div class="nav-item" data-page="citizens">
                         <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
                         Citizens
@@ -120,6 +117,8 @@
                         <svg viewBox="0 0 24 24"><path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z"/></svg>
                         Evidence
                     </div>
+
+                    <div class="nav-section-label">Operations</div>
                     <div class="nav-item" data-page="surveillance">
                         <svg viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4zM12 7c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2z"/></svg>
                         Surveillance
@@ -136,13 +135,27 @@
                         <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
                         Officers
                     </div>
+
+                    <div class="nav-section-label">System</div>
                     <div class="nav-item" data-page="settings">
                         <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L3.16 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
                         Settings
                     </div>
                 </nav>
-                <div class="sidebar-footer">
-                    <span>MDT 1.0.0</span>
+
+                <div class="sidebar-profile">
+                    <div class="profile-avatar" id="sidebarAvatar"></div>
+                    <div class="profile-info">
+                        <div class="profile-name" id="officerName">Loading…</div>
+                        <div class="profile-rank" id="officerJob">On Duty</div>
+                    </div>
+                    <button class="profile-portrait-btn" onclick="takePortrait()" title="Update portrait">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 15.2a3.2 3.2 0 100-6.4 3.2 3.2 0 000 6.4z"/><path d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg>
+                    </button>
+                </div>
+                <div class="sidebar-meta">
+                    <span id="officerBadge">#—</span>
+                    <span>MDT v1.0</span>
                 </div>
             </div>
 
@@ -151,8 +164,8 @@
                 <!-- DASHBOARD -->
                 <div id="page-dashboard" class="page active">
                     <div class="page-header">
-                        <h1>DASHBOARD</h1>
-                        <p>Overview & Status</p>
+                        <h1>Dashboard</h1>
+                        <p>Overview and department status</p>
                     </div>
                     <div class="stat-grid">
                         <div class="stat-card">
@@ -267,8 +280,8 @@
                 <!-- CITIZENS -->
                 <div id="page-citizens" class="page">
                     <div class="page-header">
-                        <h1>CITIZENS</h1>
-                        <p>Search & Manage Citizens</p>
+                        <h1>Citizens</h1>
+                        <p>Search and manage citizen records</p>
                     </div>
                     <div class="search-row">
                         <div style="position: relative; flex: 1;">
@@ -343,8 +356,8 @@
                 <!-- VEHICLES -->
                 <div id="page-vehicles" class="page">
                     <div class="page-header">
-                        <h1>VEHICLES</h1>
-                        <p>Vehicle Registration Lookup</p>
+                        <h1>Vehicles</h1>
+                        <p>Vehicle registration lookup</p>
                     </div>
                     <div class="search-row">
                         <input type="text" id="vehicleSearch" class="search-input" placeholder="Enter a plate or owner name to search.">
@@ -359,8 +372,8 @@
                 <!-- REPORTS -->
                 <div id="page-reports" class="page">
                     <div class="page-header">
-                        <h1>REPORTS</h1>
-                        <p>Incident & Arrest Reports</p>
+                        <h1>Reports</h1>
+                        <p>Incident and arrest reports</p>
                     </div>
                     
                     <!-- Report List View -->
@@ -477,8 +490,8 @@
                 <!-- WARRANTS -->
                 <div id="page-warrants" class="page">
                     <div class="page-header">
-                        <h1>WARRANTS</h1>
-                        <p>Active & Historical Warrants</p>
+                        <h1>Warrants</h1>
+                        <p>Active and historical warrants</p>
                     </div>
                     
                     <!-- Warrant List View -->
@@ -577,7 +590,7 @@
                 <div id="page-bolos" class="page">
                     <div class="page-header">
                         <h1>BOLOs</h1>
-                        <p>Be On the Lookout Alerts</p>
+                        <p>Be on the lookout alerts</p>
                     </div>
                     
                     <!-- BOLO List View -->
@@ -682,8 +695,8 @@
                 <!-- EVIDENCE -->
                 <div id="page-evidence" class="page">
                     <div class="page-header">
-                        <h1>EVIDENCE</h1>
-                        <p>Evidence Locker & Chain of Custody</p>
+                        <h1>Evidence</h1>
+                        <p>Evidence locker and chain of custody</p>
                     </div>
                     
                     <!-- Evidence List View -->
@@ -752,8 +765,8 @@
                 <!-- SURVEILLANCE -->
                 <div id="page-surveillance" class="page">
                     <div class="page-header">
-                        <h1>SURVEILLANCE</h1>
-                        <p>Placed CCTV Cameras &amp; Live Feeds</p>
+                        <h1>Surveillance</h1>
+                        <p>Placed CCTV cameras and live feeds</p>
                     </div>
 
                     <div class="search-row">
@@ -771,8 +784,8 @@
                 <!-- DISPATCH -->
                 <div id="page-dispatch" class="page">
                     <div class="page-header">
-                        <h1>DISPATCH</h1>
-                        <p>Active Calls & Unit Assignment</p>
+                        <h1>Dispatch</h1>
+                        <p>Active calls and unit assignment</p>
                     </div>
                     <div class="dispatch-toolbar">
                         <button class="search-btn" onclick="refreshDispatch()">↻ REFRESH</button>
@@ -786,8 +799,8 @@
                 <!-- OFFICERS -->
                 <div id="page-officers" class="page">
                     <div class="page-header">
-                        <h1>OFFICERS</h1>
-                        <p>On-Duty Roster & Assignments</p>
+                        <h1>Officers</h1>
+                        <p>On-duty roster and assignments</p>
                     </div>
                     <table class="mdt-table">
                         <thead>
@@ -808,8 +821,8 @@
                 <!-- BODYCAM -->
                 <div id="page-bodycam" class="page">
                     <div class="page-header">
-                        <h1>BODYCAM</h1>
-                        <p>Active Officer Body Camera Feeds</p>
+                        <h1>Bodycam</h1>
+                        <p>Active officer body camera feeds</p>
                     </div>
                     <table class="mdt-table" id="bodycamTable">
                         <thead><tr><th>Officer</th><th>Server ID</th><th>Status</th><th style="width:160px;">Actions</th></tr></thead>
@@ -820,15 +833,15 @@
                 <!-- SETTINGS -->
                 <div id="page-settings" class="page">
                     <div class="page-header">
-                        <h1>SETTINGS</h1>
-                        <p>Display & Interface Preferences</p>
+                        <h1>Settings</h1>
+                        <p>Display and interface preferences</p>
                     </div>
                     
                     <div class="panel" style="margin-bottom: 20px;">
                         <div class="panel-header">Interface Scale</div>
                         <div style="padding: 18px; display: flex; align-items: center; gap: 15px;">
                             <button class="search-btn" id="scaleDownBtn" style="width: 40px; font-size: 16px;">-</button>
-                            <span id="scaleDisplay" style="font-size: 14px; font-weight: 700; color: var(--text-bright); min-width: 60px; text-align: center;">140%</span>
+                            <span id="scaleDisplay" style="font-size: 14px; font-weight: 600; color: var(--text-primary); min-width: 60px; text-align: center;">140%</span>
                             <button class="search-btn" id="scaleUpBtn" style="width: 40px; font-size: 16px;">+</button>
                             <button class="search-btn" id="scaleResetBtn" style="background: var(--text-muted); margin-left: 10px; font-size: 10px;">RESET</button>
                         </div>
@@ -882,9 +895,9 @@
                         </div>
                     </div>
 
-                    <div style="margin-top: 20px; padding: 15px; background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 6px;">
-                        <p style="font-size: 11px; color: var(--text-muted); line-height: 1.5;">
-                            <strong style="color: var(--text-bright);">Note:</strong> Department branding (Name, Motto, Logo) can only be edited in the <code>config.lua</code> file. Changes require a resource restart.
+                    <div style="margin-top: 20px; padding: 16px; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                        <p style="font-size: 12px; color: var(--text-muted); line-height: 1.6; font-weight: 500;">
+                            <strong style="color: var(--text-primary); font-weight: 600;">Note:</strong> Department branding (Name, Motto, Logo) can only be edited in the <code style="background:var(--bg-elevated);padding:2px 6px;border-radius:4px;">config.lua</code> file. Changes require a resource restart.
                         </p>
                     </div>
                 </div>
